@@ -107,6 +107,7 @@ class TrackerTest(unittest.TestCase):
         try:
             self.assertTrue(p.evaluate("document.getElementById('leitbildDlg').open"))
             self.assertTrue(p.evaluate("document.getElementById('leitbildClose').disabled"))
+            self.assertTrue(p.is_visible("#leitbildLeer") or p.is_visible("#leitbildFoto"))   # linke Seite: Foto oder Hinweis
             p.keyboard.press("Escape")
             self.assertTrue(p.evaluate("document.getElementById('leitbildDlg').open"))
             p.wait_for_function("!document.getElementById('leitbildClose').disabled", timeout=13000)

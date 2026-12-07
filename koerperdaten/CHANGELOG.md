@@ -1,5 +1,9 @@
 # Änderungen
 
+## 2.10.0
+
+- Start-Popup zeigt links dein letztes Foto von vorn und rechts dein Zielbild
+
 ## 2.9.1
 
 - Neuer Leitsatz im Start-Popup

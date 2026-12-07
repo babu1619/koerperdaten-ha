@@ -26,7 +26,7 @@ docs/                      Entwickler-Doku: Architektur, Tracker, Server, Datenf
 
 ## Versionen – wichtig
 
-- **Aktuell veröffentlicht: 2.9.1.** Nächste Version: 2.9.2 (Korrektur) bzw. 2.10.0 (Funktion).
+- **Aktuell veröffentlicht: 2.9.1 (in Arbeit: 2.10.0).** Nächste Version: 2.9.2 (Korrektur) bzw. 2.10.0 (Funktion).
 - **Vor jeder Versionsänderung den echten Stand prüfen:** `git pull`, dann `koerperdaten/config.yaml` lesen. Nie eine Nummer aus dem Gedächtnis nehmen, denn 2.4.0 und 2.6.0 wurden nie veröffentlicht.
 - **Die Version steht an drei Stellen:**
   - `config.yaml` → `version: "X.Y.Z"` (Anführungszeichen!)
