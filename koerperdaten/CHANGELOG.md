@@ -1,5 +1,9 @@
 # Änderungen
 
+## 2.9.1
+
+- Neuer Leitsatz im Start-Popup
+
 ## 2.9.0
 
 - Beim Start erscheint ein Popup mit deinem Zielbild und Leitsatz; es lässt sich erst nach 10 Sekunden schließen
