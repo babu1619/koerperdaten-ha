@@ -60,7 +60,7 @@ class TrackerTest(unittest.TestCase):
         cls.srv.__exit__(None, None, None)
 
     # ---- Hilfen
-    def seite(self, groesse=HANDY, farben="light", token=None, sw=False):
+    def seite(self, groesse=HANDY, farben="light", token=None, sw=False, leitbild=False):
         ctx = self.browser.new_context(viewport=groesse, color_scheme=farben, service_workers="allow" if sw else "block")
         ctx.route("**/cdnjs.cloudflare.com/**", lambda r: r.fulfill(body=CHART_STUB, content_type="text/javascript"))
         ctx.route("**/fonts.googleapis.com/**", lambda r: r.fulfill(body="", content_type="text/css"))
@@ -72,6 +72,8 @@ class TrackerTest(unittest.TestCase):
         p.on("pageerror", lambda e: p.fehler.append(str(e)))
         p.on("console", lambda m: m.type == "error" and p.fehler.append(m.text))
         p.goto(self.srv.url + "/")
+        if not leitbild:
+            p.evaluate("document.getElementById('leitbildDlg').remove()")   # Popup blockiert sonst alle Klicks
         self.warte_status(p, "ok")
         return ctx, p
 
@@ -99,6 +101,20 @@ class TrackerTest(unittest.TestCase):
         self.assertEqual([f for f in p.fehler if "favicon" not in f], [], "Fehler in der Browser-Konsole")
 
     # ---- Tests
+    def test_00_leitbild_popup(self):
+        """Popup beim Start: offen, Escape wirkt nicht, Schließen erst nach 10 Sekunden."""
+        ctx, p = self.seite(leitbild=True)
+        try:
+            self.assertTrue(p.evaluate("document.getElementById('leitbildDlg').open"))
+            self.assertTrue(p.evaluate("document.getElementById('leitbildClose').disabled"))
+            p.keyboard.press("Escape")
+            self.assertTrue(p.evaluate("document.getElementById('leitbildDlg').open"))
+            p.wait_for_function("!document.getElementById('leitbildClose').disabled", timeout=13000)
+            p.click("#leitbildClose")
+            self.assertFalse(p.evaluate("document.getElementById('leitbildDlg').open"))
+        finally:
+            ctx.close()
+
     def test_01_uebersicht_modern(self):
         for name, groesse, farben in (("handy-hell", HANDY, "light"), ("handy-dunkel", HANDY, "dark"),
                                       ("pc-hell", PC, "light")):

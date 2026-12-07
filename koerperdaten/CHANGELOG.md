@@ -1,5 +1,9 @@
 # Änderungen
 
+## 2.9.0
+
+- Beim Start erscheint ein Popup mit deinem Zielbild und Leitsatz; es lässt sich erst nach 10 Sekunden schließen
+
 ## 2.8.0
 
 - Moderne Übersicht anpassbar: Bereiche ein-/ausblenden, drei Kacheln festlegen, Werte für „Deine Woche“ wählen
